@@ -5,7 +5,7 @@ const t=(ro,en)=>lang()==='en'?en:ro;
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
 const safeLink=(str)=>{try {const u=new URL(str);return u.protocol==='https:'?u.href:null;}catch{return null;}};
 const MAX=100;
-let config=null, token=null, expires=0, publicRows=[], adminRows=[], adminView=null, currentFilter='all', adminBusy=false, adminSetup=false;
+let config=null, token=null, expires=0, publicRows=[], adminRows=[], adminView=null, currentFilter=document.querySelector('[data-filter][aria-pressed=true]')?.dataset.filter||'all', adminBusy=false, adminSetup=false;
 async function loadConfig(){
  const r=await fetch('backend-config.json',{cache:'no-store'});if(!r.ok)throw Error('Configuration unavailable');
  const c=await r.json();if(!c.enabled)return null;

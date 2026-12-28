@@ -33,3 +33,6 @@ Run the static build and local server, then `node tests/smoke.cjs` with Playwrig
 Fonts: Barlow Condensed and DM Sans, OFL license notices in assets. Brand logo supplied by the requester; no implied open-source license for it.
 
 Run `node tests/a11y.cjs` with axe-core installed or AXE_PATH set for the automated WCAG 2 A/AA and 2.1 A/AA scan. Run `node tests/visual.cjs` for normal-motion screenshot checks. Automated checks supplement rather than replace human accessibility review.
+
+### Photography
+“Bistrița de sus” by [Adrianflamind](https://commons.wikimedia.org/wiki/File:Bistri%C8%9Ba_de_sus.jpg), February 23, 2020. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The local WebP is a resized/compressed reproduction of the Wikimedia Commons image, distributed under the same license. Photo credit is shown adjacent to the photo; no claim it is NextMedia footage. Lora is self-hosted under the OFL (assets/Lora-OFL.txt).
