@@ -31,3 +31,5 @@ Run the static build and local server, then `node tests/smoke.cjs` with Playwrig
 - [Official AS-TV introduction](https://astv.ro/as-tv-bistrita-recruteaza-tineri-pasionati-de-media/) and [contact](https://astv.ro/contact/).
 
 Fonts: Barlow Condensed and DM Sans, OFL license notices in assets. Brand logo supplied by the requester; no implied open-source license for it.
+
+Run `node tests/a11y.cjs` with axe-core installed or AXE_PATH set for the automated WCAG 2 A/AA and 2.1 A/AA scan. Run `node tests/visual.cjs` for normal-motion screenshot checks. Automated checks supplement rather than replace human accessibility review.
