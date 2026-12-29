@@ -8,10 +8,42 @@ def link(h,ro,en,cls=''):
     return f'<a href="{h}" class="{cls}">{tr(ro,en)}<span aria-hidden="true" class="arrow">↗</span></a>'
 def nav(active,cls='nav-links'):
     return f'<div class="{cls}">' + ''.join(f'<a href="{h}"'+(' aria-current="page"' if h==active else '')+f'>{tr(ro,en)}</a>' for h,ro,en in N)+'</div>'
+BASE_URL='https://freedoom122.github.io/NextMedia-Website/'
+PUBLIC_DESCRIPTIONS={
+    'index.html':'NEXT MEDIA: jurnalism, televiziune și digital. Povești din Bistrița, realizate de o nouă generație de creatori.',
+    'team.html':'Descoperă echipa NEXT MEDIA, inițiativa de voluntariat a AS-TV Bistrița.',
+    'about.html':'Ce este NEXT MEDIA? Descoperă inițiativa de media și jurnalism a AS-TV Bistrița.',
+    'work.html':'Arhiva de interviuri, reportaje, producții video și podcasturi NEXT MEDIA.',
+    'blog.html':'Noutăți și povești din redacția NEXT MEDIA.',
+    'contact.html':'Informații și legături oficiale pentru a contacta AS-TV Bistrița despre NEXT MEDIA.',
+}
+def share_metadata(h,title,desc):
+    if h not in PUBLIC_DESCRIPTIONS:
+        return f'<meta property="og:title" content="{E(title)} | NEXT MEDIA"><meta property="og:description" content="{E(desc,quote=True)}">'
+    url=BASE_URL+('' if h=='index.html' else h)
+    share_title='NEXT MEDIA | AS-TV Bistrița' if h=='index.html' else title+' | NEXT MEDIA'
+    image=BASE_URL+'assets/nextmedia-logo.jpg'
+    tags={
+        'og:title':share_title,'og:description':desc,'og:type':'website',
+        'og:url':url,'og:site_name':'NEXT MEDIA','og:locale':'ro_RO',
+        'og:image':image,'og:image:secure_url':image,'og:image:type':'image/jpeg',
+        'og:image:width':'1600','og:image:height':'900',
+        'og:image:alt':'Sigla NEXT MEDIA, argintie și albastră pe fundal negru.',
+    }
+    social={
+        'twitter:card':'summary_large_image','twitter:title':share_title,
+        'twitter:description':desc,'twitter:image':image,'twitter:image:alt':tags['og:image:alt'],
+    }
+    return (
+        f'<link rel="canonical" href="{E(url,quote=True)}">'+
+        ''.join(f'<meta property="{k}" content="{E(v,quote=True)}">' for k,v in tags.items())+
+        ''.join(f'<meta name="{k}" content="{E(v,quote=True)}">' for k,v in social.items())
+    )
 def page(h,title,eng,body,desc='NEXT MEDIA — inițiativă de media și jurnalism a AS-TV Bistrița.'):
+    desc=PUBLIC_DESCRIPTIONS.get(h,desc)
     index=N.index(next(x for x in N if x[0]==h)) if h in [x[0] for x in N] else -1
     return f'''<!doctype html>
-<html lang="ro"><head><meta charset="utf-8">{("<script>if(location.pathname.startsWith('/NextMedia-Website/')){const b=document.createElement('base');b.href='/NextMedia-Website/';document.head.append(b);}</script>" if h=="404.html" else "")}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090a0d">{"<meta name=robots content=noindex>" if h in ("admin.html","article.html","404.html") else ""}<title>{title} | NEXT MEDIA</title><meta name="description" content="{E(desc,quote=True)}"><meta property="og:title" content="{E(title)} | NEXT MEDIA"><meta property="og:description" content="{E(desc,quote=True)}"><link rel="icon" href="assets/nextmedia-logo.jpg" type="image/jpeg"><link rel="preload" href="assets/display.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script><script defer src="editorial.js"></script></head>
+<html lang="ro"><head><meta charset="utf-8">{("<script>if(location.pathname.startsWith('/NextMedia-Website/')){const b=document.createElement('base');b.href='/NextMedia-Website/';document.head.append(b);}</script>" if h=="404.html" else "")}<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090a0d">{"<meta name=robots content=noindex>" if h in ("admin.html","article.html","404.html") else ""}<title>{title} | NEXT MEDIA</title><meta name="description" content="{E(desc,quote=True)}">{share_metadata(h,title,desc)}<link rel="icon" href="assets/nextmedia-logo.jpg" type="image/jpeg"><link rel="preload" href="assets/display.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script><script defer src="editorial.js"></script></head>
 <body data-title-ro="{E(title)}" data-title-en="{E(eng)}"><a class="skip" href="#main">{tr('Sari la conținut','Skip to content')}</a><div class="scroll-meter" aria-hidden="true"></div>
 <header class="site-header"><div class="header-inner"><a aria-label="NEXT MEDIA" class="brand" href="index.html"><img src="assets/nextmedia-logo.jpg" width="1600" height="900" alt="NEXT MEDIA"></a><nav aria-label="Navigare principală" data-en-label="Main navigation" id="nav">{nav(h)}</nav><div class="header-actions"><div class="language" role="group" aria-label="Limbă / Language"><button type="button" data-lang="ro" aria-pressed="true">RO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Meniu" data-en-label="Menu"><i></i><i></i></button></div></div></header>
 <main id="main">{body}</main>
